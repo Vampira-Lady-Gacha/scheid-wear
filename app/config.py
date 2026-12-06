@@ -34,5 +34,8 @@ BASE = os.environ.get("LOJA_BASE", "").rstrip("/")
 # onde as mudanças do painel já valem na hora.
 PUBLICAR_PAGES = os.environ.get("PUBLICAR_PAGES", "1") == "1"
 
+# Atrás de um proxy (Railway): o IP do visitante vem do X-Forwarded-For.
+ATRAS_DE_PROXY = os.environ.get("ATRAS_DE_PROXY", "0") == "1"
+
 TAMANHO_MAX_FOTO = 8 * 1024 * 1024
 LADO_MAX_FOTO = 1400

@@ -73,6 +73,17 @@ def voltar(url: str) -> RedirectResponse:
 # ---------------------------------------------------------------- acesso
 
 
+def ip_do_cliente(request: Request) -> str:
+    """IP usado no limite de tentativas de login.
+
+    Atrás do proxy do Railway, o último item do X-Forwarded-For é o que o próprio
+    proxy anotou; os anteriores vêm do visitante e podem ser inventados.
+    """
+    if config.ATRAS_DE_PROXY and (encaminhado := request.headers.get("x-forwarded-for")):
+        return encaminhado.split(",")[-1].strip()
+    return request.client.host if request.client else "?"
+
+
 @roteador.get("/entrar")
 def tela_entrar(request: Request, sessao: Session = Depends(obter_sessao)):
     return render(request, sessao, "admin/entrar.html", {"erro": None})
@@ -81,8 +92,10 @@ def tela_entrar(request: Request, sessao: Session = Depends(obter_sessao)):
 @roteador.post("/entrar")
 async def entrar(request: Request, sessao: Session = Depends(obter_sessao)):
     dados = await formulario(request)
-    ip = request.client.host if request.client else "?"
+    ip = ip_do_cliente(request)
     agora = time.monotonic()
+    for chave in [k for k, v in _tentativas.items() if not v or agora - v[-1] >= 600]:
+        del _tentativas[chave]
     _tentativas[ip] = [t for t in _tentativas[ip] if agora - t < 600]
     if len(_tentativas[ip]) >= 8:
         return render(request, sessao, "admin/entrar.html", {"erro": "Muitas tentativas. Espere 10 minutos."}, 429)

@@ -75,3 +75,26 @@ def test_publicar_desligado_some_do_painel(admin, monkeypatch):
     assert 'action="/admin/publicar"' not in pagina.text
     resp = admin.post("/admin/publicar", data={"csrf": csrf_de(pagina.text)}, follow_redirects=False)
     assert resp.status_code == 404
+
+
+
+def test_limite_de_login_nao_cai_com_ip_falso_atras_do_proxy(cliente, monkeypatch):
+    """Como no Railway: uvicorn com --proxy-headers e --forwarded-allow-ips '*'."""
+    from fastapi.testclient import TestClient
+    from uvicorn.middleware.proxy_headers import ProxyHeadersMiddleware
+
+    from app import config, rotas_admin
+    from app.main import app
+
+    monkeypatch.setattr(config, "ATRAS_DE_PROXY", True, raising=False)
+    rotas_admin._tentativas.clear()
+    with TestClient(ProxyHeadersMiddleware(app, trusted_hosts="*")) as atras:
+        for i in range(9):
+            pagina = atras.get("/admin/entrar")
+            ultima = atras.post(
+                "/admin/entrar",
+                data={"email": "teste@scheid.com", "senha": "errada", "csrf": csrf_de(pagina.text)},
+                headers={"x-forwarded-for": f"10.0.0.{i}, 200.1.1.1"},
+            )
+    rotas_admin._tentativas.clear()
+    assert ultima.status_code == 429

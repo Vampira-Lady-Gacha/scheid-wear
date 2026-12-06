@@ -16,6 +16,7 @@ ENV PATH="/app/.venv/bin:$PATH" \
     LOJA_DADOS=/data \
     PUBLICAR_PAGES=0 \
     COOKIE_SEGURO=1 \
+    ATRAS_DE_PROXY=1 \
     PORT=8080
 
 EXPOSE 8080

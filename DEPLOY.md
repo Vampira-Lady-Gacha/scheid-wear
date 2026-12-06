@@ -2,6 +2,8 @@
 
 A loja roda no Railway, plano Hobby (cerca de US$ 5 por mês). Cada mudança enviada para a branch `main` no GitHub vai para o ar sozinha. O banco e as fotos ficam num disco do Railway e não se perdem nas atualizações.
 
+**Antes de começar:** o `Dockerfile` precisa estar na branch `main` do GitHub. Sem ele, o Railway monta a loja sem o disco e sem as configurações certas.
+
 ## 1. Criar o projeto (uma vez, ~10 minutos)
 
 1. Entre em https://railway.com e clique em **Login** → **GitHub**. Use a conta que tem o repositório `scheid-wear`.
