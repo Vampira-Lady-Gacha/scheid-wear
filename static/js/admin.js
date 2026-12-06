@@ -8,6 +8,16 @@
     });
   });
 
+  // Publicar leva alguns segundos: trava os botões para não enviar duas vezes.
+  document.querySelectorAll("form[data-publicar]").forEach((form) => {
+    form.addEventListener("submit", () => {
+      document.querySelectorAll("form[data-publicar] button").forEach((b) => {
+        b.disabled = true;
+        b.textContent = "Publicando…";
+      });
+    });
+  });
+
   document.querySelectorAll("[data-confirmar-botao]").forEach((botao) => {
     botao.addEventListener("click", (e) => {
       if (!confirm(botao.dataset.confirmarBotao)) e.preventDefault();
