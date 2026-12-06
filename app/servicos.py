@@ -30,7 +30,7 @@ PADROES = {
     "drop_codigo": "DROP 001",
     "drop_nome": "AFTER HOURS",
     "drop_texto": "Inspirado na cidade, na noite e na liberdade de ser quem você é. Peças feitas para o seu dia, do seu jeito.",
-    "whatsapp": WHATSAPP_EXEMPLO,
+    "whatsapp": "5569993537381",
     "instagram": "scheidwear",
     "email": "",
     "pix_chave": "",
