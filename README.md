@@ -31,6 +31,10 @@ Testes: `uv run pytest`
 - Cupons: porcentagem ou valor fixo, compra mínima, limite de usos e validade.
 - Loja: drop atual, WhatsApp, Instagram, chave Pix, frete e textos de ajuda.
 
+## Loja online (Railway)
+
+A loja completa (painel no celular, Pix com QR Code, estoque real) roda no Railway pelo `Dockerfile`. Passo a passo em [DEPLOY.md](DEPLOY.md). Lá o botão "Publicar no site" fica escondido (`PUBLICAR_PAGES=0`): as mudanças do painel já valem na hora.
+
 ## Publicar o site (GitHub Pages)
 
 O site no ar é a versão estática, servida pela branch `gh-pages`. Ela é gerada a partir do banco do painel (`dados/`): peças, fotos, preços, estoque e configurações da loja.

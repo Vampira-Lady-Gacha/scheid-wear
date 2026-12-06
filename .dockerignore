@@ -1,0 +1,14 @@
+.git
+.venv
+.claude
+.impeccable
+.superpowers
+.pytest_cache
+__pycache__
+*.pyc
+dados
+site
+fotos-originais
+docs
+tests
+scripts
