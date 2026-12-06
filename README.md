@@ -31,6 +31,14 @@ Testes: `uv run pytest`
 - Cupons: porcentagem ou valor fixo, compra mínima, limite de usos e validade.
 - Loja: drop atual, WhatsApp, Instagram, chave Pix, frete e textos de ajuda.
 
+## Publicar o site (GitHub Pages)
+
+O site no ar é a versão estática, servida pela branch `gh-pages`. Ela é gerada a partir do banco do painel (`dados/`): peças, fotos, preços, estoque e configurações da loja.
+
+Depois de editar no painel, clique em **Publicar no site** (na visão geral ou no rodapé do menu). Pelo terminal: `uv run python scripts/publicar_pages.py`. Em um ou dois minutos as mudanças aparecem no ar. Precisa do `git push` funcionando neste computador.
+
+Só gerar, sem publicar: `uv run python scripts/exportar_pages.py` (com `--exemplo` usa o catálogo inicial em vez do painel).
+
 ## Antes de divulgar
 
 1. Em **Loja**: WhatsApp real, chave Pix, nome e cidade do recebedor, valores de frete.

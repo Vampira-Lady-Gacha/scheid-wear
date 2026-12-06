@@ -1,15 +1,20 @@
 """Painel da loja: peças, fotos, grade de estoque, categorias, pedidos, cupons e configurações."""
 
+import subprocess
+import sys
 import time
 from collections import defaultdict
 from datetime import date, datetime, timedelta
+from urllib.parse import urlparse
 
 from fastapi import APIRouter, Depends, HTTPException, Request, UploadFile
+from fastapi.concurrency import run_in_threadpool
 from fastapi.responses import RedirectResponse
 from sqlalchemy import func, select
 from sqlalchemy.orm import Session, selectinload
 from starlette.datastructures import FormData
 
+from app.config import RAIZ
 from app.db import obter_sessao
 from app.models import STATUS_PEDIDO, Categoria, Cupom, Foto, Pedido, Peca, Usuario, Variante
 from app.servicos import (
@@ -34,6 +39,7 @@ from app.web import avisar, render
 
 roteador = APIRouter(prefix="/admin")
 
+SCRIPT_PUBLICAR = RAIZ / "scripts" / "publicar_pages.py"
 ESTOQUE_BAIXO = 2
 GRADE_INICIAL = ["P", "M", "G", "GG"]
 _tentativas: dict[str, list[float]] = defaultdict(list)
@@ -168,6 +174,30 @@ def painel(request: Request, usuario: Usuario = Depends(usuario_logado), sessao:
             and sessao.scalar(select(func.count(Foto.id)).where(Foto.arquivo.like("drop001-%"))),
         },
     )
+
+
+@roteador.post("/publicar")
+async def publicar_site(request: Request, usuario: Usuario = Depends(usuario_logado)):
+    """Gera o site estático com o que está no painel e envia para o GitHub Pages."""
+    await formulario(request)
+    try:
+        resultado = await run_in_threadpool(
+            subprocess.run,
+            [sys.executable, str(SCRIPT_PUBLICAR)],
+            capture_output=True,
+            text=True,
+            encoding="utf-8",
+            errors="replace",
+            timeout=300,
+        )
+    except subprocess.TimeoutExpired:
+        avisar(request, "A publicação passou de 5 minutos e foi interrompida. Confira a internet e tente de novo.")
+    else:
+        saida = (resultado.stdout if resultado.returncode == 0 else resultado.stderr or resultado.stdout).strip()
+        ultima = saida.splitlines()[-1] if saida else ""
+        avisar(request, ultima if resultado.returncode == 0 else f"Não deu para publicar. {ultima}".strip())
+    origem = urlparse(request.headers.get("referer", "")).path
+    return voltar(origem if origem.startswith("/admin") else "/admin")
 
 
 @roteador.post("/exemplo-revisado")

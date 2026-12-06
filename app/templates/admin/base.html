@@ -25,6 +25,7 @@
         <a href="/admin/configuracoes" {% if caminho.startswith('/admin/configuracoes') %}aria-current="page"{% endif %}>Loja</a>
       </nav>
       <div class="painel-rodape">
+        <form method="post" action="/admin/publicar" data-publicar><input type="hidden" name="csrf" value="{{ csrf }}"><button type="submit">Publicar no site</button></form>
         <a href="/" target="_blank" rel="noopener">Ver a loja <svg class="ico" aria-hidden="true"><use href="#i-seta"/></svg></a>
         <a href="/admin/conta">Minha senha</a>
         <form method="post" action="/admin/sair"><input type="hidden" name="csrf" value="{{ csrf }}"><button type="submit">Sair</button></form>
