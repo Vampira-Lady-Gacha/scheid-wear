@@ -56,6 +56,7 @@ def render(request: Request, sessao: Session, nome: str, contexto: dict[str, Any
         "aviso": request.session.pop("aviso", None),
         "estatico": config.ESTATICO,
         "base": config.BASE,
+        "publicar_pages": config.PUBLICAR_PAGES,
     }
     if config.ESTATICO:
         dados["dados_estaticos"] = dados_estaticos(sessao)

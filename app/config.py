@@ -30,5 +30,9 @@ URL_PUBLICA = os.environ.get("URL_PUBLICA", "").rstrip("/")
 ESTATICO = os.environ.get("LOJA_ESTATICO", "0") == "1"
 BASE = os.environ.get("LOJA_BASE", "").rstrip("/")
 
+# Botão "Publicar no site" (gera o GitHub Pages). Desligado no servidor online,
+# onde as mudanças do painel já valem na hora.
+PUBLICAR_PAGES = os.environ.get("PUBLICAR_PAGES", "1") == "1"
+
 TAMANHO_MAX_FOTO = 8 * 1024 * 1024
 LADO_MAX_FOTO = 1400

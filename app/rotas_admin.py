@@ -14,6 +14,7 @@ from sqlalchemy import func, select
 from sqlalchemy.orm import Session, selectinload
 from starlette.datastructures import FormData
 
+from app import config
 from app.config import RAIZ
 from app.db import obter_sessao
 from app.models import STATUS_PEDIDO, Categoria, Cupom, Foto, Pedido, Peca, Usuario, Variante
@@ -179,6 +180,8 @@ def painel(request: Request, usuario: Usuario = Depends(usuario_logado), sessao:
 @roteador.post("/publicar")
 async def publicar_site(request: Request, usuario: Usuario = Depends(usuario_logado)):
     """Gera o site estático com o que está no painel e envia para o GitHub Pages."""
+    if not config.PUBLICAR_PAGES:
+        raise HTTPException(404)
     await formulario(request)
     try:
         resultado = await run_in_threadpool(

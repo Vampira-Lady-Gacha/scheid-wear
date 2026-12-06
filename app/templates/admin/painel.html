@@ -5,7 +5,7 @@
 <div class="painel-cabeca">
   <h1>Visão geral</h1>
   <div class="acoes">
-    <form method="post" action="/admin/publicar" data-publicar><input type="hidden" name="csrf" value="{{ csrf }}"><button class="botao botao-linha" type="submit" title="Leva peças, fotos, preços e estoque do painel para o site no ar">Publicar no site</button></form>
+    {% if publicar_pages %}<form method="post" action="/admin/publicar" data-publicar><input type="hidden" name="csrf" value="{{ csrf }}"><button class="botao botao-linha" type="submit" title="Leva peças, fotos, preços e estoque do painel para o site no ar">Publicar no site</button></form>{% endif %}
     <a class="botao" href="/admin/pecas/nova"><svg class="ico" aria-hidden="true"><use href="#i-mais"/></svg> Nova peça</a></div>
 </div>
 

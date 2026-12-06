@@ -65,3 +65,13 @@ def test_copiar_dados_traz_banco_e_fotos_sem_mexer_no_original(tmp_path):
     with sqlite3.connect(origem / "loja.db") as banco:
         assert banco.execute("select count(*) from peca").fetchone() == (1,)
     assert (destino / "uploads" / "foto.jpg").read_bytes() == b"jpg"
+
+
+def test_publicar_desligado_some_do_painel(admin, monkeypatch):
+    from app import config
+
+    monkeypatch.setattr(config, "PUBLICAR_PAGES", False)
+    pagina = admin.get("/admin")
+    assert 'action="/admin/publicar"' not in pagina.text
+    resp = admin.post("/admin/publicar", data={"csrf": csrf_de(pagina.text)}, follow_redirects=False)
+    assert resp.status_code == 404
